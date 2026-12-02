@@ -1,18 +1,16 @@
-![Firefox Browser](./docs/readme/readme-banner.svg)
+# Cipheros Browser
 
-[Firefox](https://firefox.com/) is a fast, reliable and private web browser from the non-profit [Mozilla organization](https://mozilla.org/).
+**Cipheros** is a fast, reliable, and privacy-focused web browser built upon the open-source codebase of [Mozilla Firefox](https://www.firefox.com/).
 
-### Contributing
+### About This Project
 
-To learn how to contribute to Firefox read the [Firefox Contributors' Quick Reference document](https://firefox-source-docs.mozilla.org/contributing/contribution_quickref.html).
+Cipheros is an independent fork designed to offer a customized browsing experience while maintaining the performance and web standards compatibility of the Gecko rendering engine.
 
-We use [bugzilla.mozilla.org](https://bugzilla.mozilla.org/) as our issue tracker, please file bugs there.
+### Contributing & Issues
 
-### Resources
+If you find a bug, want to suggest a feature, or wish to contribute to the development of Cipheros, please open an issue or submit a pull request directly in the [Cipheros GitHub Issues](https://github.com) section.
 
-* [Firefox Source Docs](https://firefox-source-docs.mozilla.org/) is our primary documentation repository
-* Nightly development builds can be downloaded from [Firefox Nightly page](https://www.mozilla.org/firefox/channel/desktop/#nightly)
+### License & Attribution
 
-If you have a question about developing Firefox, and can't find the solution
-on [Firefox Source Docs](https://firefox-source-docs.mozilla.org/), you can try asking your question on Matrix at
-chat.mozilla.org in the [Introduction channel](https://chat.mozilla.org/#/room/#introduction:mozilla.org).
+* Cipheros is distributed under the terms of the **Mozilla Public License 2.0 (MPL 2.0)**.
+* Built on open-source technology developed by the [Mozilla](https://www.mozilla.org/) community. For upstream engine documentation, visit [Firefox Source Docs](https://firefox-source-docs.mozilla.org/).
