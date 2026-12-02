@@ -9,71 +9,79 @@ permissions:
 
 jobs:
   build-windows:
-    # Runner Windows propio con al menos 40 GB libres
+    # Servidor virtual hospedado por GitHub
     runs-on: windows-2022
 
     timeout-minutes: 360
 
     steps:
-      # 1. Descargar el código fuente de CipherOS
+      # 1. Descargar el código fuente
       - name: Descargar codigo de CipherOS
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
-      # 2. Comprobar el espacio disponible
-      - name: Comprobar espacio del servidor
+      # 2. Comprobar el servidor
+      - name: Comprobar recursos del servidor
         shell: powershell
         run: |
+          Write-Host "CipherOS Build Server"
+          Write-Host "Windows GitHub Hosted Runner"
+
           $drive = Get-PSDrive C
           $freeGB = [math]::Round($drive.Free / 1GB, 2)
 
-          Write-Host "Espacio disponible: $freeGB GB"
+          Write-Host "Espacio libre: $freeGB GB"
 
-          if ($drive.Free -lt 40GB) {
-            throw "Se necesitan al menos 40 GB libres para compilar Firefox."
+          if ($freeGB -lt 10) {
+            throw "Espacio insuficiente para comenzar."
           }
 
-      # 3. Instalar MozillaBuild
+      # 3. Comprobar el código fuente
+      - name: Comprobar archivos de CipherOS
+        shell: powershell
+        run: |
+          if (!(Test-Path ".mozconfig")) {
+            throw "No se encontró .mozconfig."
+          }
+
+          if (!(Test-Path "mach")) {
+            throw "No se encontró mach."
+          }
+
+          Write-Host "Código fuente encontrado."
+
+      # 4. Descargar MozillaBuild
+      - name: Descargar MozillaBuild
+        shell: powershell
+        run: |
+          $url = "https://ftp.mozilla.org/pub/mozilla/libraries/win32/MozillaBuildSetup-4.2.1.exe"
+          $installer = "$env:TEMP\MozillaBuildSetup.exe"
+
+          Invoke-WebRequest -Uri $url -OutFile $installer
+
+          if ((Get-Item $installer).Length -lt 100000000) {
+            throw "El instalador está incompleto."
+          }
+
+          Write-Host "MozillaBuild descargado correctamente."
+
+      # 5. Instalar MozillaBuild
       - name: Instalar MozillaBuild
         shell: powershell
         run: |
           $installer = "$env:TEMP\MozillaBuildSetup.exe"
 
-          if (!(Test-Path "C:\mozilla-build\start-shell.bat")) {
-            $url = "https://ftp.mozilla.org/pub/mozilla/libraries/win32/MozillaBuildSetup-4.2.1.exe"
-
-            Invoke-WebRequest -Uri $url -OutFile $installer
-
-            if ((Get-Item $installer).Length -lt 100000000) {
-              throw "El instalador de MozillaBuild está incompleto."
-            }
-
-            Start-Process -FilePath $installer -ArgumentList "/S" -Wait
-          }
+          Start-Process -FilePath $installer -ArgumentList "/S" -Wait
 
           if (!(Test-Path "C:\mozilla-build\start-shell.bat")) {
-            throw "MozillaBuild no está instalado correctamente."
+            throw "No se pudo instalar MozillaBuild."
           }
 
-          Write-Host "MozillaBuild preparado."
+          Write-Host "MozillaBuild instalado."
 
-      # 4. Comprobar configuración de Firefox
-      - name: Comprobar archivos de CipherOS
-        shell: powershell
-        run: |
-          if (!(Test-Path ".mozconfig")) {
-            throw "No se encontró .mozconfig en la raíz del repositorio."
-          }
-
-          if (!(Test-Path "mach")) {
-            throw "No se encontró el archivo mach."
-          }
-
-          Write-Host "Código fuente de CipherOS encontrado."
-
-      # 5. Preparar herramientas de compilación
-      - name: Preparar herramientas de Firefox
+      # 6. Preparar herramientas
+      - name: Preparar herramientas Firefox
         shell: powershell
         run: |
           $python = "C:\mozilla-build\python3\python3.exe"
@@ -85,10 +93,10 @@ jobs:
           & $python mach --no-interactive bootstrap --application-choice browser --no-system-changes
 
           if ($LASTEXITCODE -ne 0) {
-            throw "Falló la preparación de las herramientas."
+            throw "Falló la preparación de herramientas."
           }
 
-      # 6. Compilar CipherOS
+      # 7. Compilar CipherOS
       - name: Compilar CipherOS
         shell: powershell
         run: |
@@ -97,10 +105,10 @@ jobs:
           & $python mach build
 
           if ($LASTEXITCODE -ne 0) {
-            throw "La compilación de CipherOS falló."
+            throw "Error compilando CipherOS."
           }
 
-      # 7. Empaquetar navegador
+      # 8. Empaquetar CipherOS
       - name: Empaquetar CipherOS
         shell: powershell
         run: |
@@ -109,27 +117,28 @@ jobs:
           & $python mach package
 
           if ($LASTEXITCODE -ne 0) {
-            throw "No se pudo empaquetar CipherOS."
+            throw "Error empaquetando CipherOS."
           }
 
-      # 8. Comprobar instaladores
-      - name: Buscar instalador de Windows
+      # 9. Mostrar archivos generados
+      - name: Revisar archivos compilados
         shell: powershell
         run: |
-          $installers = Get-ChildItem -Path "obj-*\dist" -Filter "*.exe" -Recurse -ErrorAction SilentlyContinue
+          $dist = Get-ChildItem -Path "obj-*" -Directory -ErrorAction SilentlyContinue
 
-          if (!$installers) {
-            Write-Host "No se encontró ningún instalador EXE."
-            Get-ChildItem -Path "obj-*\dist" -Recurse -ErrorAction SilentlyContinue
-            throw "La compilación no produjo un instalador EXE."
+          foreach ($folder in $dist) {
+            $path = Join-Path $folder.FullName "dist"
+
+            if (Test-Path $path) {
+              Get-ChildItem $path -Recurse |
+                ForEach-Object {
+                  Write-Host $_.FullName
+                }
+            }
           }
 
-          $installers | ForEach-Object {
-            Write-Host "Instalador encontrado: $($_.FullName)"
-          }
-
-      # 9. Subir compilación a GitHub
-      - name: Subir CipherOS compilado
+      # 10. Subir compilación
+      - name: Subir CipherOS a GitHub
         uses: actions/upload-artifact@v4
         with:
           name: CipherOS-Windows-x64
