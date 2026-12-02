@@ -1,14 +1,17 @@
-# Security Policy
+# Cipheros Security FAQ
 
-## Reporting a Vulnerability in Cipheros
+General information about the **Cipheros** project is available in our [GitHub Repository](https://github.com).
 
-The Cipheros team takes security bugs seriously. If you discover a security vulnerability specific to **Cipheros** (such as custom features, branding, or build configurations), please report it privately rather than opening a public issue.
+## I want to report a security bug!
 
-### How to Report
-* **GitHub Security Advisories:** You can submit a private vulnerability report directly through the **Security** tab of the [Cipheros GitHub Repository](https://github.com).
-* **Information to include:** Please provide a clear description of the issue, steps to reproduce it, and the version of Cipheros affected.
+Please report security vulnerabilities specific to **Cipheros** privately through our [GitHub Security Advisories](https://github.com/security/advisories/new) page rather than opening a public issue.
 
-## Upstream Engine Vulnerabilities (Gecko / Firefox)
+* **Upstream vulnerabilities:** Because Cipheros is built upon the open-source codebase of Mozilla Firefox, if you find a bug in the core Gecko rendering engine or standard Firefox features, please report it directly to Mozilla via [Bugzilla](https://bugzilla.mozilla.org/).
 
-Cipheros is built upon the open-source codebase of Mozilla Firefox. If you find a vulnerability in the core rendering engine (Gecko) or standard Firefox components that also affects upstream Firefox, please report it directly to Mozilla via [Bugzilla](https://mozilla.org) following their security guidelines.
+## Do you have a bounty program?
 
+No. Cipheros is an independent open-source project and does not currently offer a paid bug bounty program. However, we deeply appreciate responsible disclosures from the community to help keep users safe.
+
+## I have a question! Who can help?
+
+General questions regarding Cipheros security or development can be submitted by opening a discussion or issue in the [Cipheros GitHub Repository](https://github.com/issues) (please do not post unpatched security exploits publicly).
