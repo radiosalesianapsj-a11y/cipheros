@@ -1,22 +1,14 @@
-# Firefox Security FAQ
+# Security Policy
 
-General information about security at Mozilla is available at [https://www.mozilla.org/en-US/security/](https://www.mozilla.org/en-US/security/).
+## Reporting a Vulnerability in Cipheros
 
-## I want to report a security bug\!
+The Cipheros team takes security bugs seriously. If you discover a security vulnerability specific to **Cipheros** (such as custom features, branding, or build configurations), please report it privately rather than opening a public issue.
 
-Please report Firefox bugs in our Bugzilla instance by using [our bug bounty form](https://bugzilla.mozilla.org/form.client.bounty). Be aware that your e-mail address will be made public. See our [Bugzilla etiquette](https://bugzilla.mozilla.org/page.cgi?id=etiquette.html) for more.
+### How to Report
+* **GitHub Security Advisories:** You can submit a private vulnerability report directly through the **Security** tab of the [Cipheros GitHub Repository](https://github.com).
+* **Information to include:** Please provide a clear description of the issue, steps to reproduce it, and the version of Cipheros affected.
 
-## Do you have a bounty program?
+## Upstream Engine Vulnerabilities (Gecko / Firefox)
 
-We have two:
+Cipheros is built upon the open-source codebase of Mozilla Firefox. If you find a vulnerability in the core rendering engine (Gecko) or standard Firefox components that also affects upstream Firefox, please report it directly to Mozilla via [Bugzilla](https://mozilla.org) following their security guidelines.
 
-* Firefox browsers fall under the [Firefox bug bounty program](https://www.mozilla.org/en-US/security/client-bug-bounty/) which is handled on Bugzilla.
-* The general [Mozilla Security Bug Bounty Program](https://www.mozilla.org/en-US/security/bug-bounty/) also covers other products and services and is on HackerOne.
-
-## I have a question\! Who can help?
-
-Questions regarding security bugs or our bounty programs can be directed to [security@mozilla.com](mailto:security@mozilla.com). An encryption key for sending [GPG encrypted mails](https://www.mozilla.org/en-US/security/#pgpkey) is also available.
-
-## Where can I find security advisories?
-
-We publish [Firefox security advisories](https://www.mozilla.org/en-US/security/known-vulnerabilities/firefox/) for all released versions of Firefox Desktop. For other products including Firefox for iOS and Android please refer to the [overview](https://www.mozilla.org/en-US/security/advisories/).
