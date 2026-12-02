@@ -1,0 +1,31 @@
+name: Compilar Cipheros
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar codigo de Cipheros
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Instalar herramientas de Firefox
+        run: |
+          python mach --no-interactive bootstrap --application-choice browser
+
+      - name: Compilar Cipheros
+        run: |
+          python mach build
+
+      - name: Empaquetar navegador
+        run: |
+          python mach package
+
+      - name: Subir Cipheros compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cipheros-Windows-x64
+          path: obj-*/dist/*.zip
