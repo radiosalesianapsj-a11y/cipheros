@@ -10,7 +10,7 @@ permissions:
 jobs:
   build-windows:
     # Runner Windows propio con al menos 40 GB libres
-    runs-on: [self-hosted, Windows, X64, firefox-build]
+    runs-on: windows-2022
 
     timeout-minutes: 360
 
