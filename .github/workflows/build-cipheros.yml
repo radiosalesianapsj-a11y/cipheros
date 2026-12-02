@@ -12,17 +12,22 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Instalar MozillaBuild en el servidor
+        run: |
+          Invoke-WebRequest -Uri "https://mozilla.org" -OutFile "$env:TEMP\MozillaBuildSetup.exe"
+          Start-Process -FilePath "$env:TEMP\MozillaBuildSetup.exe" -ArgumentList "/S" -Wait
+
       - name: Instalar herramientas de Firefox
         run: |
-          python mach --no-interactive bootstrap --application-choice browser
+          C:\mozilla-build\python3\python3.exe mach --no-interactive bootstrap --application-choice browser --no-system-changes
 
       - name: Compilar Cipheros
         run: |
-          python mach build
+          C:\mozilla-build\python3\python3.exe mach build
 
       - name: Empaquetar navegador
         run: |
-          python mach package
+          C:\mozilla-build\python3\python3.exe mach package
 
       - name: Subir Cipheros compilado
         uses: actions/upload-artifact@v4
