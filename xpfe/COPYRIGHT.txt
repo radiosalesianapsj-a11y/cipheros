@@ -1,0 +1,4 @@
+Cipheros Browser
+Copyright (c) 2026 radiosalesianapsj-a11y / Cipheros Contributors.
+
+Based on Mozilla Firefox source code, licensed under the Mozilla Public License, v. 2.0 (see LICENSE file).
